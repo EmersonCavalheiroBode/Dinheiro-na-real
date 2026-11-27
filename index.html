@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dinheiro na real | Educação financeira para jovens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{--bg:#F4F7FB;--card:#fff;--ink:#0E1A2B;--mut:#4B5870;--line:#D5DDEA;--ac:#2450FF;--acfg:#fff;--n:#2450FF;--d:#E8A200;--f:#12805C;--ok:#12805C;--bad:#C5303A;--warn:#FFF3C4;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1220;--card:#131D30;--ink:#EAF0FA;--mut:#A3B2CC;--line:#25324B;--ac:#8AA5FF;--acfg:#0B1220;--n:#8AA5FF;--d:#F2B632;--f:#3DD6A0;--ok:#3DD6A0;--bad:#FF7A82;--warn:#3A3216;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1220;--card:#131D30;--ink:#EAF0FA;--mut:#A3B2CC;--line:#25324B;--ac:#8AA5FF;--acfg:#0B1220;--n:#8AA5FF;--d:#F2B632;--f:#3DD6A0;--ok:#3DD6A0;--bad:#FF7A82;--warn:#3A3216;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:var(--ac)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:.25rem;overflow-x:auto;padding:.5rem 1rem;white-space:nowrap}
+nav a{text-decoration:none;color:var(--mut);font-size:.9rem;font-weight:600;padding:.35rem .7rem;border-radius:99px}
+nav a:hover{background:var(--card);color:var(--ink)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+header{padding:3.5rem 0 2.5rem}
+header h1{font-size:clamp(3rem,13vw,6.5rem);font-weight:800;letter-spacing:-.03em}
+header p.lead{font-size:1.2rem;color:var(--mut);max-width:34rem;margin:1rem 0 2rem}
+.tool{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:1.25rem}
+.tool label,.tool .lbl{font-weight:600;display:block;margin-bottom:.4rem}
+.in{display:flex;align-items:center;gap:.5rem;font-weight:600}
+input[type=number]{font:inherit;width:100%;max-width:12rem;padding:.55rem .7rem;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.split{display:flex;height:2.2rem;border-radius:8px;overflow:hidden;margin:1.1rem 0 .8rem}
+.split span{display:block;transition:width .25s}
+.legend{display:grid;gap:.4rem}
+.legend div{display:flex;justify-content:space-between;gap:1rem;border-left:6px solid;padding-left:.7rem}
+section{padding:2.75rem 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(1.9rem,6vw,2.6rem);margin-bottom:1rem;letter-spacing:-.02em}
+h3{font-size:1.25rem;margin:1.5rem 0 .4rem}
+p{margin:.6rem 0}
+ul{padding-left:1.2rem}li{margin:.3rem 0}
+.sub{color:var(--mut)}
+.pair{display:grid;gap:1rem;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.pair{grid-template-columns:1fr}}
+.pair>div{border-top:5px solid}
+.pair .y{border-color:var(--ok)}.pair .n{border-color:var(--bad)}
+.note{background:var(--warn);padding:.8rem 1rem;border-radius:8px;margin:1.2rem 0}
+table{width:100%;border-collapse:collapse;margin:1rem 0}
+th,td{text-align:left;padding:.55rem .5rem;border-bottom:1px solid var(--line);vertical-align:middle}
+td input{max-width:7.5rem;padding:.35rem .5rem}
+.scroll{overflow-x:auto}
+.big{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.6rem}
+details{border-bottom:1px solid var(--line);padding:.7rem 0}
+summary{font-weight:600;cursor:pointer}
+button{font:inherit;font-weight:600;cursor:pointer;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:8px;padding:.4rem 1rem}
+button:hover:not(:disabled){background:var(--ac);color:var(--acfg);border-color:var(--ac)}
+button:disabled{opacity:.6;cursor:default}
+.q{padding:1rem 0;border-bottom:1px solid var(--line)}
+.q .fb{margin-top:.5rem;font-size:.97rem}
+.q .good{color:var(--ok)}.q .bad{color:var(--bad)}
+.q button{margin-right:.5rem;margin-top:.5rem}
+.chk{display:flex;gap:.7rem;align-items:flex-start;margin:.5rem 0}
+.chk input{width:1.3rem;height:1.3rem;margin-top:.3rem;accent-color:var(--ac)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:.8rem 0}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .25s}
+footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line);color:var(--mut);font-size:.95rem}
+</style>
+</head>
+<body>
+<nav aria-label="Capítulos">
+<a href="#o-que">O que é</a><a href="#orcamento">Orçamento</a><a href="#invisiveis">Gastos invisíveis</a><a href="#reserva">Reserva</a><a href="#cartao">Cartão e dívidas</a><a href="#golpes">Golpes</a><a href="#bets">Bets</a><a href="#investir">Investir</a><a href="#metas">Metas</a><a href="#atividade">Atividade</a><a href="#mito">Mito ou verdade</a><a href="#desafio">Desafio</a>
+</nav>
+
+<main class="wrap">
+<header>
+<h1>Dinheiro na real.</h1>
+<p class="lead">Um guia rápido para jovens que querem controlar a grana, fugir de golpes e construir o futuro. Escolha um tema e comece por ele.</p>
+<div class="tool">
+<label for="renda">Teste agora: quanto você recebe por mês?</label>
+<div class="in">R$ <input id="renda" type="number" inputmode="decimal" min="0" value="1000"></div>
+<div class="split" aria-hidden="true"><span id="b1" style="width:50%;background:var(--n)"></span><span id="b2" style="width:30%;background:var(--d)"></span><span id="b3" style="width:20%;background:var(--f)"></span></div>
+<div class="legend">
+<div style="border-color:var(--n)"><span>Necessidades (50%)</span><b id="v1"></b></div>
+<div style="border-color:var(--d)"><span>Desejos (30%)</span><b id="v2"></b></div>
+<div style="border-color:var(--f)"><span>Futuro (20%)</span><b id="v3"></b></div>
+</div>
+</div>
+</header>
+
+<section id="o-que">
+<h2>O que é educação financeira?</h2>
+<p>É aprender a lidar com o dinheiro de forma consciente: entender de onde ele vem, para onde vai e o que dá para construir com ele. Não é ficar rico rápido, nem cortar todo o prazer da vida. É ter mais escolhas e menos aperto.</p>
+<h3>1. Ganhar</h3><p>Mesada, estágio, primeiro emprego, freelas. Entender quanto entra e como aumentar a renda com o tempo.</p>
+<h3>2. Gastar com consciência</h3><p>Escolher no que vale gastar e no que não vale. Gastar não é errado; gastar sem perceber é o problema.</p>
+<h3>3. Guardar e investir</h3><p>Separar uma parte para imprevistos e sonhos, e deixar esse dinheiro render com segurança.</p>
+<h3>Por que isso importa para jovens?</h3>
+<ul><li>Você já toma decisões financeiras todos os dias: Pix, cartão, apps, compras online, apostas.</li><li>Os hábitos criados agora acompanham você pela vida adulta.</li><li>Conhecimento protege contra dívidas, golpes e promessas fáceis.</li></ul>
+</section>
+
+<section id="orcamento">
+<h2>Orçamento: para onde vai o seu dinheiro?</h2>
+<p>Orçamento é só um plano: você decide, antes de gastar, o que o seu dinheiro vai fazer. Uma regra simples para começar é a <b>50-30-20</b> (use a calculadora lá no topo).</p>
+<p><b>Necessidades (50%):</b> moradia, comida, transporte, estudos, contas básicas.<br><b>Desejos (30%):</b> lazer, delivery, roupas, streaming, saídas com amigos.<br><b>Futuro (20%):</b> reserva de emergência, metas, investimentos e pagamento de dívidas.</p>
+<p>Exemplo com R$ 1.000 por mês: R$ 500 para necessidades, R$ 300 para desejos e R$ 200 para o futuro.</p>
+<h3>Como começar</h3>
+<ul><li>Anote tudo o que entra e sai durante 30 dias.</li><li>Separe gastos fixos (que se repetem) e variáveis.</li><li>Defina limites para cada categoria.</li><li>Revise uma vez por semana. Dois minutos já ajudam.</li></ul>
+<p class="sub">Renda pequena ou irregular? Adapte as porcentagens. O importante é ter uma regra e acompanhar.</p>
+</section>
+
+<section id="invisiveis">
+<h2>Gastos invisíveis</h2>
+<p>São pequenos gastos que passam batido, mas somam no fim do mês.</p>
+<div class="scroll"><table>
+<tr><th>Gasto</th><th>Conta</th></tr>
+<tr><td>Delivery 3x por semana, R$ 30 cada</td><td>cerca de R$ 390/mês</td></tr>
+<tr><td>4 assinaturas de R$ 25</td><td>R$ 100/mês = R$ 1.200/ano</td></tr>
+<tr><td>Lanche de R$ 8 em 22 dias úteis</td><td>cerca de R$ 176/mês</td></tr>
+<tr><td>Celular em 12x de R$ 150</td><td>R$ 150 presos por 1 ano</td></tr>
+</table></div>
+<h3>Faça o teste dos 30 dias</h3>
+<p>Abra o extrato do banco e a fatura do cartão do último mês e pergunte para cada gasto:</p>
+<ul><li>Eu realmente usei isso?</li><li>Me fez falta ou foi impulso?</li><li>Posso cortar, reduzir ou trocar por algo mais barato?</li></ul>
+<p class="note"><b>Dica:</b> cancelar uma assinatura que você não usa é o jeito mais rápido de “ganhar” dinheiro sem ganhar nada.</p>
+</section>
+
+<section id="reserva">
+<h2>Reserva de emergência</h2>
+<p>É o dinheiro guardado para imprevistos: o celular quebrou, o estágio acabou, surgiu um problema de saúde. Sem reserva, o imprevisto vira dívida.</p>
+<p><b>Quanto guardar?</b> A referência é de 3 a 6 meses do seu custo de vida mensal. Quem tem renda irregular deve buscar o valor mais alto.</p>
+<div class="tool">
+<label for="custo">Calcule: quanto você gasta por mês?</label>
+<div class="in">R$ <input id="custo" type="number" inputmode="decimal" min="0" value="1200"></div>
+<p>1 mês: <span class="big" id="r1"></span><br>3 meses: <span class="big" id="r3"></span><br>6 meses: <span class="big" id="r6"></span></p>
+</div>
+<h3>Onde guardar</h3>
+<p>Em lugar seguro e com liquidez diária (dá para resgatar quando precisar), como Tesouro Selic ou CDB com liquidez diária. Reserva não é lugar de arriscar.</p>
+<h3>Comece pequeno</h3>
+<p>R$ 20 por semana já cria o hábito. Faça a transferência logo que o dinheiro cair: pague a si mesmo primeiro.</p>
+</section>
+
+<section id="cartao">
+<h2>Cartão de crédito e dívidas</h2>
+<p>Cartão não é renda extra. É dinheiro emprestado por pouco tempo, e vira dívida cara se a fatura não for paga por completo.</p>
+<p><b>O perigo do rotativo:</b> se você paga só o mínimo ou atrasa, o restante entra no crédito rotativo, que tem uma das taxas de juros mais altas do país. A dívida cresce rápido.</p>
+<div class="pair">
+<div class="y"><h3>Faça</h3><ul><li>Pague o valor total da fatura</li><li>Crie um limite pessoal menor que o do cartão</li><li>Anote todas as parcelas</li></ul></div>
+<div class="n"><h3>Evite</h3><ul><li>Pagar só o mínimo</li><li>Usar um cartão para pagar outro</li><li>Emprestar seu cartão</li></ul></div>
+</div>
+<h3>Parcelado sem juros não é de graça</h3>
+<p>A parcela ocupa a sua renda dos próximos meses. Some todas as parcelas que você já tem antes de comprar mais uma.</p>
+<h3>Já estou endividado. E agora?</h3>
+<ul><li>Liste todas as dívidas, valores e juros. O Registrato, do Banco Central, ajuda a consultar.</li><li>Priorize as de juros mais altos.</li><li>Negocie direto com o credor, com calma.</li><li>Não faça nova dívida para pagar a antiga.</li></ul>
+</section>
+
+<section id="golpes">
+<h2>Golpes digitais mais comuns</h2>
+<p>Golpistas usam urgência, medo e promessas boas demais. Jovens são alvo por usarem muito apps e Pix. Toque em cada golpe para ver como funciona.</p>
+<details><summary>Falso parente ou amigo</summary><p>Mensagem de número novo (“mudei de número”) pedindo um Pix urgente. Ligue para a pessoa antes de pagar.</p></details>
+<details><summary>Falsa central do banco</summary><p>Dizem que sua conta foi invadida e pedem senha, código ou transferência para uma “conta segura”. O banco nunca pede isso.</p></details>
+<details><summary>Link falso (phishing)</summary><p>SMS ou e-mail com “prêmio”, “pacote retido” ou “regularize seu CPF”. O link leva a um site falso.</p></details>
+<details><summary>Vaga ou renda fácil</summary><p>Pedem pagamento antes de começar, ou prometem lucro alto e garantido em pouco tempo.</p></details>
+<details><summary>Comprovante falso</summary><p>Comprador mostra um comprovante de Pix que não existe. Só entregue o produto depois de ver o dinheiro na conta.</p></details>
+
+<h3>Como se proteger (Pix e apps)</h3>
+<ul><li>Nunca compartilhe senha, token ou código recebido por SMS, nem com quem diz ser do banco.</li><li>Desconfie de pressa. Golpe tem sempre um “faça agora”.</li><li>Confira o nome do destinatário antes de confirmar o Pix.</li><li>Ative a verificação em duas etapas e defina um limite de Pix para a noite.</li><li>Baixe apps só das lojas oficiais e mantenha o celular atualizado.</li><li>Use senhas diferentes e fortes para cada serviço.</li></ul>
+<h3>Caiu em um golpe? Aja rápido</h3>
+<ul><li>Entre em contato com o banco pelo app ou canal oficial imediatamente.</li><li>Registre um boletim de ocorrência.</li><li>Guarde prints, conversas e comprovantes.</li><li>Troque as senhas e avise familiares e amigos.</li></ul>
+<p class="sub">Lembre: cair em golpe não é motivo de vergonha. Golpistas são profissionais. Compartilhar sua experiência ajuda outras pessoas a não caírem.</p>
+</section>
+
+<section id="bets">
+<h2>Apostas online: investir ou perder?</h2>
+<p>Bets e jogos de aposta estão em anúncios, redes e apps. Mas apostar não é investir: o resultado depende da sorte, e o jogo é feito para a casa lucrar.</p>
+<ul><li>A casa tem vantagem matemática: no longo prazo, a tendência é o apostador perder.</li><li>Os anúncios mostram quem ganhou, quase nunca quem perdeu.</li><li>A lei proíbe apostas para menores de 18 anos.</li><li>Só use plataformas autorizadas pelo governo federal. Sem autorização, não há proteção.</li><li>Dinheiro de aluguel, comida, contas e reserva nunca é dinheiro de aposta.</li></ul>
+<div class="tool">
+<label for="aposta">Faça a conta: quanto por dia?</label>
+<div class="in">R$ <input id="aposta" type="number" inputmode="decimal" min="0" value="50"></div>
+<p>Por mês: <span class="big" id="a1"></span><br>Por ano: <span class="big" id="a2"></span></p>
+</div>
+<h3>Sinais de alerta</h3>
+<ul><li>Apostar para “recuperar” o que perdeu</li><li>Mentir ou esconder quanto aposta</li><li>Usar cartão ou empréstimo para apostar</li><li>Ficar irritado ou ansioso quando não aposta</li><li>Deixar de estudar, trabalhar ou dormir</li></ul>
+<p class="note"><b>Precisa de ajuda?</b> Converse com alguém de confiança. O CVV (188) atende 24 horas, de graça. Também há apoio no SUS (UBS e CAPS) e em grupos como Jogadores Anônimos.</p>
+</section>
+
+<section id="investir">
+<h2>Primeiros investimentos</h2>
+<p>Investir é fazer o dinheiro trabalhar para você ao longo do tempo. Antes de começar: tenha uma reserva de emergência e fuja das dívidas caras.</p>
+<h3>Poupança</h3><p>Simples e conhecida. Boa para criar o hábito, mas o rendimento costuma ser menor que o de outras opções também seguras.</p>
+<h3>Tesouro Selic</h3><p>Título do governo federal, de risco baixo, que pode ser resgatado em qualquer dia útil. Dá para começar com valores pequenos. Muito usado para reserva de emergência.</p>
+<h3>CDB com liquidez diária</h3><p>Título emitido por bancos. Muitos têm proteção do FGC até R$ 250 mil por CPF e por instituição. Compare o rendimento (% do CDI) entre os bancos.</p>
+<h3>Desconfie quando ouvir</h3>
+<ul><li>Lucro garantido e alto</li><li>Pressão para decidir logo</li><li>Pirâmides e “robôs” milagrosos</li><li>Instituição sem autorização do Banco Central ou da CVM</li></ul>
+<p class="sub">Todo investimento tem risco: quanto maior a promessa de retorno, maior costuma ser o risco. Conteúdo educativo, não é recomendação de investimento.</p>
+</section>
+
+<section id="metas">
+<h2>Metas e consumo consciente</h2>
+<p>Meta boa tem valor, prazo e passos. Exemplo: quero um celular de R$ 1.800 em 9 meses, então R$ 1.800 ÷ 9 = R$ 200 por mês.</p>
+<div class="tool">
+<span class="lbl">Calcule a sua meta</span>
+<div class="in"><label for="mv" style="margin:0">Valor R$</label><input id="mv" type="number" inputmode="decimal" min="0" value="1800"></div>
+<div class="in" style="margin-top:.5rem"><label for="mm" style="margin:0">Meses</label><input id="mm" type="number" inputmode="numeric" min="1" value="9"></div>
+<p>Guardar por mês: <span class="big" id="m1"></span><br>Guardar por semana: <span class="big" id="m2"></span></p>
+</div>
+<p>Pense em metas de curto prazo (até 1 ano), médio prazo (1 a 5 anos) e longo prazo (mais de 5 anos): uma viagem, um curso, um computador, a entrada de um carro ou imóvel.</p>
+<h3>Antes de comprar, pergunte</h3>
+<ul><li>Eu preciso disso ou só quero agora?</li><li>Cabe no meu orçamento sem parcelar?</li><li>Se eu esperar 24 horas, ainda vou querer?</li></ul>
+<h3>Quer aumentar a renda?</h3>
+<p>Vender produtos, dar aulas particulares, fazer design, reparos ou freelas são caminhos. Para trabalhar por conta própria de forma legal, conheça o MEI (Microempreendedor Individual): a formalização é gratuita no Portal do Empreendedor (<a href="https://www.gov.br/mei" rel="noopener">gov.br/mei</a>).</p>
+<p class="sub">Consumo consciente é escolher o que vale o seu dinheiro. Não é deixar de aproveitar a vida, é aproveitar sem se enrolar depois.</p>
+</section>
+
+<section id="atividade">
+<h2>Atividade: monte seu orçamento</h2>
+<p>Preencha primeiro o previsto (o que você planeja), depois o real (o que aconteceu no fim do mês). A sobra é calculada sozinha.</p>
+<div class="scroll"><table id="tb"><thead><tr><th>Categoria</th><th>Previsto (R$)</th><th>Real (R$)</th></tr></thead><tbody></tbody></table></div>
+<p>Sobra ou falta: previsto <b id="s0">R$ 0,00</b> | real <b id="s1">R$ 0,00</b></p>
+<p class="sub">Para refletir: qual categoria passou do previsto? O que eu posso mudar no próximo mês?</p>
+</section>
+
+<section id="mito">
+<h2>Mito ou verdade?</h2>
+<div id="quiz"></div>
+<p id="score" class="big"></p>
+</section>
+
+<section id="desafio">
+<h2>Desafio de 30 dias</h2>
+<p>Marque cada passo que você cumprir. O progresso fica salvo neste navegador.</p>
+<div id="checks"></div>
+<div class="bar"><i id="pg"></i></div>
+<p id="pt" class="sub"></p>
+<h3>Onde buscar informação confiável</h3>
+<ul>
+<li>Banco Central: <a href="https://www.bcb.gov.br/cidadaniafinanceira" rel="noopener">bcb.gov.br/cidadaniafinanceira</a></li>
+<li>Vida e Dinheiro: <a href="https://www.vidaedinheiro.gov.br" rel="noopener">vidaedinheiro.gov.br</a></li>
+<li>Tesouro Direto: <a href="https://www.tesourodireto.com.br" rel="noopener">tesourodireto.com.br</a></li>
+<li>Reclamações de consumo: <a href="https://www.consumidor.gov.br" rel="noopener">consumidor.gov.br</a></li>
+<li>Apoio emocional: CVV, ligue 188 (24h, gratuito)</li>
+</ul>
+</section>
+</main>
+
+<footer><div class="wrap"><b>Dinheiro na real</b> | Educação financeira para jovens<br>Projeto de Extensão, 2026</div></footer>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+function brl(n){return (isFinite(n)?n:0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function num(id){return Math.max(0,parseFloat($(id).value)||0)}
+function calc(){
+  var r=num('#renda');$('#v1').textContent=brl(r*.5);$('#v2').textContent=brl(r*.3);$('#v3').textContent=brl(r*.2);
+  var c=num('#custo');$('#r1').textContent=brl(c);$('#r3').textContent=brl(c*3);$('#r6').textContent=brl(c*6);
+  var a=num('#aposta');$('#a1').textContent=brl(a*30);$('#a2').textContent=brl(a*365);
+  var m=Math.max(1,num('#mm'));var v=num('#mv');$('#m1').textContent=brl(v/m);$('#m2').textContent=brl(v/m/4.345);
+}
+['#renda','#custo','#aposta','#mv','#mm'].forEach(function(s){$(s).addEventListener('input',calc)});
+calc();
+
+var cats=['Renda do mês','Alimentação','Transporte','Estudos','Lazer e saídas','Assinaturas','Parcelas e dívidas','Reserva e metas','Outros'];
+var tb=$('#tb tbody');
+cats.forEach(function(c){var tr=document.createElement('tr');tr.innerHTML='<td>'+c+'</td><td><input type="number" inputmode="decimal" min="0" aria-label="'+c+' previsto"></td><td><input type="number" inputmode="decimal" min="0" aria-label="'+c+' real"></td>';tb.appendChild(tr)});
+function sobra(){
+  [0,1].forEach(function(col){
+    var rows=tb.querySelectorAll('tr'),renda=0,gasto=0;
+    rows.forEach(function(tr,i){var v=parseFloat(tr.querySelectorAll('input')[col].value)||0;if(i===0)renda=v;else gasto+=v});
+    var e=$('#s'+col);e.textContent=brl(renda-gasto);e.style.color=(renda-gasto)<0?'var(--bad)':'inherit';
+  });
+}
+tb.addEventListener('input',sobra);
+
+var Q=[
+['Quem ganha pouco não consegue guardar dinheiro.',0,'Mito: valores pequenos e constantes criam o hábito.'],
+['Anotar os gastos ajuda a descobrir para onde o dinheiro está indo.',1,'Verdade: ver os números é o primeiro passo para mudar.'],
+['Pagar o mínimo da fatura resolve a dívida do cartão.',0,'Mito: o restante vai para o rotativo, com juros altos.'],
+['O banco pode pedir o código do SMS para “cancelar uma compra”.',0,'Mito: o banco nunca pede código.'],
+['Quanto maior a promessa de lucro, maior costuma ser o risco.',1,'Verdade: lucro alto e garantido é sinal de alerta.'],
+['Apostar em bets é um jeito seguro de ter renda extra.',0,'Mito: aposta não é investimento nem renda.'],
+['A reserva de emergência deve ficar em lugar seguro e de fácil resgate.',1,'Verdade: reserva não é lugar de arriscar.']];
+var hits=0,done=0,qz=$('#quiz');
+Q.forEach(function(q,i){
+  var d=document.createElement('div');d.className='q';
+  d.innerHTML='<div><b>'+(i+1)+'.</b> '+q[0]+'</div><button data-a="0">Mito</button><button data-a="1">Verdade</button><div class="fb" aria-live="polite"></div>';
+  d.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+    var ok=+b.dataset.a===q[1];d.querySelectorAll('button').forEach(function(x){x.disabled=true});
+    var f=d.querySelector('.fb');f.className='fb '+(ok?'good':'bad');f.textContent=(ok?'Acertou! ':'Quase! ')+q[2];
+    done++;if(ok)hits++;if(done===Q.length)$('#score').textContent='Você acertou '+hits+' de '+Q.length+'.';
+  })});
+  qz.appendChild(d);
+});
+
+var T=['Anotar todos os gastos por 30 dias','Revisar as assinaturas e cancelar o que não uso','Definir uma meta com valor e prazo','Separar um valor fixo assim que receber','Ativar a verificação em duas etapas nos apps','Esperar 24 horas antes de compras por impulso','Compartilhar esta cartilha com alguém'];
+var saved=[];try{saved=JSON.parse(localStorage.getItem('dnr-desafio')||'[]')}catch(e){}
+var ck=$('#checks');
+function prog(){
+  var n=ck.querySelectorAll('input:checked').length;
+  $('#pg').style.width=(n/T.length*100)+'%';$('#pt').textContent=n+' de '+T.length+' passos cumpridos'+(n===T.length?'. Parabéns!':'.');
+  try{localStorage.setItem('dnr-desafio',JSON.stringify(Array.prototype.map.call(ck.querySelectorAll('input'),function(x){return x.checked})))}catch(e){}
+}
+T.forEach(function(t,i){
+  var l=document.createElement('label');l.className='chk';
+  l.innerHTML='<input type="checkbox"><span>'+t+'</span>';
+  var inp=l.querySelector('input');inp.checked=!!saved[i];inp.addEventListener('change',prog);ck.appendChild(l);
+});
+prog();
+</script>
+</body>
+</html>
